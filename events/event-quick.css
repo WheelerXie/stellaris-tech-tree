@@ -1,0 +1,200 @@
+.quick-choices {
+  container-type: inline-size;
+}
+.quick-grid {
+  display: grid;
+  align-items: start;
+  gap: .8rem;
+}
+.quick-picker {
+  margin: 0 0 1rem;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  font-size: .9rem;
+}
+.quick-picker legend {
+  color: var(--soft);
+  margin-bottom: .45rem;
+}
+.quick-picker > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.quick-picker label {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .65rem;
+  border-radius: .4rem;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.quick-picker input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--teal);
+}
+.quick-picker label:hover {
+  background: var(--raised);
+}
+.quick-picker label:has(:checked) {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-bg);
+}
+.quick-picker label:has(:disabled) {
+  color: var(--soft);
+  cursor: default;
+}
+.quick-picker button {
+  margin-top: .5rem;
+}
+.quick-common {
+  margin-bottom: .8rem;
+  padding: .7rem 1rem;
+  background: var(--teal-bg);
+  border-inline-start: 3px solid var(--teal);
+}
+.quick-common h4 {
+  margin-bottom: .35rem;
+}
+.quick-card {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--panel);
+  scroll-margin-top: 6rem;
+}
+.quick-card.focused {
+  border-color: var(--teal);
+}
+.quick-card > header {
+  background: var(--raised);
+  border-radius: .5rem .5rem 0 0;
+}
+.quick-card > * {
+  padding: .8rem 1rem;
+  min-width: 0;
+}
+.quick-card h4 {
+  display: flex;
+  gap: .6rem;
+}
+.quick-index {
+  flex: none;
+  text-align: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  background: var(--bg);
+  border-radius: 50%;
+}
+.quick-card .term,.quick-common .term {
+  margin-top: .25rem;
+  color: var(--soft);
+  font-size: .875rem;
+}
+.quick-card .quiet-link {
+  display: inline-block;
+  margin-top: .6rem;
+}
+.quick-card .speech {
+  font-size: .94rem;
+}
+.quick-now + .quick-later {
+  border-top: 1px solid var(--line);
+}
+.quick-label {
+  display: block;
+  color: var(--blue);
+  font-size: .875rem;
+  font-weight: 550;
+}
+.quick-roll + .quick-label,.quick-later > * + .quick-roll,.quick-common .quick-roll {
+  margin-top: .65rem;
+}
+.quick-label + .previews {
+  margin-top: .35rem;
+}
+.quick-branches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quick-branches > li {
+  display: grid;
+  grid-template-columns: minmax(3rem, max-content) minmax(0, 1fr);
+  gap: .6rem;
+  padding-block: .45rem;
+}
+.quick-branches > li + li {
+  border-top: 1px solid var(--line);
+}
+.quick-branches .previews > li {
+  padding: 0;
+  border: 0;
+}
+.quick-odds {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--blue);
+  max-width: 6rem;
+  overflow-wrap: anywhere;
+}
+.quick-risk {
+  margin-top: .4rem;
+  padding-inline-start: .65rem;
+  border-inline-start: 2px solid var(--gold);
+  font-size: .875rem;
+}
+.quick-risk strong {
+  display: block;
+  color: var(--gold);
+}
+@container (min-width: 39rem) {
+  .quick-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 50rem) {
+  .quick-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .quick-rows .quick-card {
+    display: grid;
+    grid-template-columns: minmax(0, 25fr) minmax(0, 30fr) minmax(0, 45fr);
+  }
+  .quick-rows .quick-card > header {
+    border-radius: .5rem 0 0 .5rem;
+  }
+  .quick-rows .quick-card > div:last-child {
+    grid-column-end: -1;
+  }
+  .quick-rows .quick-card > div:nth-child(2) {
+    grid-column-start: 2;
+  }
+  .quick-rows .quick-now + .quick-later {
+    border: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+}
+@container (max-width: 29rem) {
+  .quick-card > * {
+    padding: .65rem .75rem;
+  }
+  .quick-picker label {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+  .quick-branches .quick-branches > li {
+    grid-template-columns: minmax(0,1fr);
+    gap: .1rem;
+  }
+}

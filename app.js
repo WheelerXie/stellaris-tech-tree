@@ -63,6 +63,8 @@
 
   function preferredLocale() {
     const codes = new Map(manifest.locales.map(({ code }) => [code.toLowerCase(), code]));
+    const linked = new URL(location.href).searchParams.get("lang")?.toLowerCase();
+    if (codes.has(linked)) return codes.get(linked);
     let stored;
     try {
       stored = localStorage.getItem(preferenceKey);
@@ -130,13 +132,23 @@
       } catch {
         // Storage is optional for this session.
       }
+      const url = new URL(location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", code);
+        history.replaceState(null, "", url);
+      }
     }
 
     document.title = ui("title");
     tabs.setAttribute("aria-label", ui("researchAreas"));
     byId("language-label").textContent = ui("language");
     byId("close-details").setAttribute("aria-label", ui("close"));
-    byId("offline-download").textContent = ui("download");
+    const events = byId("events-link");
+    if (manifest.eventsPage) {
+      events.textContent = ui("eventLookup");
+      events.href = manifest.eventsPage + "?lang=" + encodeURIComponent(language);
+      events.hidden = false;
+    }
     setStatus();
     drawContent();
   }
@@ -469,12 +481,6 @@
     }
     const checksum = manifest.gameChecksum ? " (" + manifest.gameChecksum + ")" : "";
     byId("version").textContent = "Stellaris " + manifest.gameVersion + checksum;
-    if (!snapshot) {
-      const download = byId("offline-download");
-      download.href = "./" + encodeURIComponent(manifest.offlineDownload);
-      download.download = manifest.offlineDownload;
-      download.hidden = false;
-    }
     await changeLanguage(preferredLocale(), false);
     selector.disabled = false;
     byId("main").setAttribute("aria-busy", "false");

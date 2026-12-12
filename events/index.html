@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../image/placeholder.png">
+  <link rel="stylesheet" href="./events.css">
+  <link rel="stylesheet" href="./event-quick.css">
+  <link rel="stylesheet" href="./event-story.css">
+  <link rel="stylesheet" href="./event-planner.css">
+  <title>Stellaris Events</title>
+  <script src="./events.js" defer></script>
+  <script src="./event-navigation.js" defer></script>
+  <script src="./event-guide.js" defer></script>
+  <script src="./event-search.js" defer></script>
+  <script src="./event-quick.js" defer></script>
+  <script src="./event-story.js" defer></script>
+  <script src="./event-planner.js" defer></script>
+  <script src="./event-views.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="sites">
+      <span class="brand" lang="en">Stellaris</span>
+      <a id="tech-link" href="../index.html">Technology tree</a>
+      <a id="event-link" href="#/browse" aria-current="location">Events</a>
+    </nav>
+    <div class="site-settings">
+      <span id="game-version"></span>
+      <label class="sr-only" for="language" id="language-label">Language</label>
+      <select id="language" disabled></select>
+    </div>
+  </header>
+  <main class="guide-shell">
+    <h1 id="lookup-title" class="sr-only">Event lookup</h1>
+    <div class="guide-tools">
+      <nav id="modes" class="mode-tabs" aria-label="View"></nav>
+      <label class="spoiler-control"><input id="spoilers" type="checkbox" checked><span id="spoiler-label">Show spoilers</span></label>
+      <div class="search-area">
+        <form id="search-form" role="search" class="search-field">
+          <label class="sr-only" id="query-label" for="query">Search events</label>
+          <span class="search-symbol" aria-hidden="true"></span>
+          <input id="query" type="search" aria-controls="lookup-panel" autocomplete="off" spellcheck="false" disabled>
+        </form>
+        <label class="sr-only" id="visibility-label" for="visibility">Visibility</label>
+        <select id="visibility" disabled></select>
+      </div>
+    </div>
+    <section class="detail lookup-results" id="lookup-panel" aria-labelledby="result-status" tabindex="-1" hidden>
+      <div class="lookup-actions"><h2 id="result-status" role="status"></h2><a id="clear-search" href="#/browse"></a></div>
+      <p class="search-keys" id="search-keys"></p>
+      <ol id="results" class="result-list"></ol>
+      <button class="more" type="button" id="more-results" hidden></button>
+    </section>
+    <article id="detail" class="detail" tabindex="-1" aria-live="polite"></article>
+  </main>
+</body>
+</html>

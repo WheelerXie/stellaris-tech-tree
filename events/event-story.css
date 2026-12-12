@@ -1,0 +1,115 @@
+.story-reader {
+  max-width: 54rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.story-reader > * + *, .story-current > * + * {
+  margin-block-start: 1.05rem;
+}
+.story-tools, .story-line, .story-log li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .35rem 1rem;
+}
+.story-tools > details, .story-log details {
+  flex: 1;
+  min-width: 0;
+  margin-block: 0;
+}
+.story-log {
+  list-style: none;
+  padding: 0;
+  counter-reset: chapter;
+  margin-block-start: .5rem;
+}
+.story-log li {
+  padding: .55rem 0;
+  border-top: 1px solid var(--line);
+  counter-increment: chapter;
+}
+.story-log li::before {
+  content: counter(chapter, decimal-leading-zero);
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.story-log .text-block {
+  margin-block-end: .65rem;
+}
+.story-reader .quiet-link {
+  font-size: .875rem;
+  display: inline-block;
+}
+.story-current, .story-answer {
+  scroll-margin-block-start: 4rem;
+}
+.story-answer {
+  padding-block-start: .85rem;
+  border-block-start: 1px solid var(--line);
+}
+.story-transition {
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: 1rem;
+}
+.story-transition > * + *, .story-answer > * + *, .story-effects > * + h4 {
+  margin-block-start: .5rem;
+}
+.story-selected {
+  color: var(--ink);
+  font-weight: 600;
+}
+.story-timing {
+  font-size: .875rem;
+  color: var(--blue);
+}
+.story-paper .text-block, .story-current .speech {
+  line-height: 1.85;
+}
+.story-current .speech {
+  margin-inline: 0;
+}
+.story-paths {
+  display: grid;
+  gap: .5rem;
+}
+.story-current .story-choices a {
+  position: relative;
+  padding: .7rem 2.1rem .7rem 1rem;
+}
+.story-current .story-choices a::after {
+  content: "›";
+  position: absolute;
+  inset-inline-end: .8rem;
+  top: 50%;
+  transform: translateY(-53%);
+  font-size: 1.45rem;
+}
+.story-current .story-choices a:is(:hover, :focus-visible) {
+  border-color: var(--teal);
+}
+.story-shared, .story-unresolved {
+  padding-inline-start: .75rem;
+  border-inline-start: 2px solid var(--line);
+  margin-block-end: .25rem;
+}
+@media (max-width: 44rem) {
+  .story-tools:has(> details[open]) {
+    display: block;
+  }
+  .story-reader .quiet-link {
+    padding-block: .55rem;
+  }
+  .story-log li {
+    gap: 0 .6rem;
+    flex-wrap: wrap;
+  }
+  .story-log details[open] {
+    flex-basis: 80%;
+  }
+  .story-log li:has(> details[open]) > a {
+    margin-inline-start: auto;
+  }
+  .story-transition {
+    padding-inline-start: .7rem;
+  }
+}

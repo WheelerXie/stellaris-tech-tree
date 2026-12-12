@@ -1,0 +1,115 @@
+.plan {
+  overflow-wrap: anywhere;
+}
+.plan-start {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  max-width: 48rem;
+}
+.plan-start input {
+  min-width: 0;
+  padding: .45rem .7rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.plan-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin-block: .55rem;
+}
+.plan-search-hits {
+  display: grid;
+  max-width: 48rem;
+}
+.plan-search-hits a {
+  padding: .45rem;
+  border-block-end: 1px solid var(--line);
+  text-decoration: none;
+}
+.plan-search-hits a:hover {
+  background: var(--raised);
+}
+.plan-summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1.1rem;
+  padding: .55rem .85rem;
+  background: var(--panel);
+  border-radius: 6px;
+}
+.plan-summary + p {
+  margin: .4rem 0;
+}
+.plan-steps > li {
+  padding-block-end: .8rem;
+}
+.plan-key {
+  margin: .45rem 0;
+  color: var(--blue);
+}
+.plan-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: .5rem;
+  margin-block: .35rem .6rem;
+}
+.plan-option {
+  display: flex;
+  flex-direction: column;
+  gap: .22rem;
+  padding: .65rem .8rem;
+  min-width: 0;
+  text-align: start;
+  color: var(--ink);
+}
+.plan-option[aria-pressed="true"] {
+  background: var(--teal-bg);
+  border-color: var(--teal);
+  box-shadow: inset 3px 0 var(--teal);
+}
+.plan-compare > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: .4rem;
+  margin-block: .35rem;
+}
+.plan-compare button {
+  text-align: start;
+}
+.plan-option small, .plan-option .term {
+  font-size: .86rem;
+}
+.plan-next {
+  color: var(--blue);
+}
+.plan-effects {
+  color: var(--teal);
+}
+.plan-cost .plan-effects, .plan-away {
+  color: var(--gold);
+}
+.plan-end > strong {
+  display: block;
+  margin-block: .45rem;
+}
+@media (max-width: 38rem) {
+  .plan-compare > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-start {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .35rem;
+  }
+  .plan-start label {
+    grid-column: 1 / -1;
+  }
+  .plan-option, .plan-start button, .plan-search-hits a {
+    min-height: 44px;
+  }
+}
